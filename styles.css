@@ -563,3 +563,19 @@ body > .scroll-cue { position: fixed; z-index: 15; bottom: 22px; }
 body.is-scrolled > .scroll-cue { opacity: 0; pointer-events: none; }
 .hook .scroll-cue { display: none; }
 .compare .card ul { font-size: 13.5px; }
+
+
+/* Hero visual built from the full-resolution laptop and phone photos (sharper than a cropped composite). */
+.hook-visual { position: relative; width: min(1180px, 100%); aspect-ratio: 1180 / 640; margin: clamp(24px, 3.5vw, 48px) auto 0; }
+.hook-visual img { -webkit-mask-image: none; mask-image: none; }
+.hv-laptop { position: absolute; left: 0; top: 0; width: 80%; height: auto; }
+.hv-phone { position: absolute; right: 0; bottom: 0; height: 104%; width: auto; mix-blend-mode: screen; }
+.hook-visual::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(to bottom, transparent, #000); pointer-events: none; }
+/* Hide the blotchy outer glow of the laptop photo; keep the machine and its reflection. */
+.hv-laptop { -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 66% at 50% 52%, #000 62%, transparent 100%); }
+/* Specificity fix: size the two hero photos explicitly. */
+.hook-visual .hv-laptop { position: absolute; left: 0; top: 0; width: 80%; height: auto; -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 66% at 50% 52%, #000 62%, transparent 100%); }
+.hook-visual .hv-phone { position: absolute; right: 0; bottom: 0; height: 104%; width: auto; mix-blend-mode: screen; -webkit-mask-image: none; mask-image: none; }
+/* Side by side with only a light overlap; blacks are crushed in the hero assets so the devices sit on pure black. */
+.hook-visual .hv-laptop { width: 70%; }
+.hook-visual .hv-phone { height: 100%; }
