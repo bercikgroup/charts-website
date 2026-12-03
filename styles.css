@@ -522,3 +522,31 @@ main > section.device { padding-left: clamp(24px, 6vw, 96px); padding-right: cla
 .hero[data-state="film"] .scroll-cue, body.is-scrolled .scroll-cue { opacity: 0; pointer-events: none; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* ═══ Plain-text hook, comparison (2026-12-03, from the r/alphaandbetausers feedback) ═══ */
+.hook { position: relative; min-height: min(100svh, 760px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px var(--edge) 96px; background: #000; color: #fff; }
+.hook-title { margin: 0 auto; max-width: 20ch; font-size: clamp(30px, 4.6vw, 64px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.hook-sub { margin: 20px auto 0; max-width: 56ch; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.5; color: rgba(255,255,255,.62); text-wrap: balance; }
+.hook-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.hook-actions .btn-ghost { color: #fff; }
+.hook-actions .btn-ghost:hover { background: rgba(255,255,255,.1); }
+.hook-note { margin: 22px auto 0; max-width: 56ch; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.45); }
+.hook .scroll-cue { bottom: 24px; }
+.hero { margin-top: 0; }
+.hero[data-state="film"] ~ * {}
+
+main > section.compare { max-width: 1080px; margin: 0 auto; padding: var(--gap-y) var(--edge); text-align: center; background: #000; color: #fff; }
+.compare .title { max-width: 22ch; }
+.compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(24px, 3vw, 40px); text-align: left; }
+.compare .card { border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 24px 22px; background: rgba(255,255,255,.03); }
+.compare .card-us { background: #fff; color: #000; border-color: #fff; }
+.compare .card h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.compare .card-eg { margin: 4px 0 0; font-size: 12px; color: rgba(255,255,255,.5); }
+.compare .card-us .card-eg { color: rgba(0,0,0,.5); }
+.compare .card-price { margin: 18px 0 14px; font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+.compare .card ul { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 10px; font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.7); }
+.compare .card-us ul { border-top-color: rgba(0,0,0,.12); color: rgba(0,0,0,.75); }
+.compare .card li::before { content: "·"; margin-right: 8px; opacity: .6; }
+.compare-note { margin: 16px 0 0; font-size: 12px; color: rgba(255,255,255,.4); }
+@media (max-width: 860px) { .compare-grid { grid-template-columns: 1fr; } .hook { padding-top: 100px; } }
