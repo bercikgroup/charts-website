@@ -605,3 +605,11 @@ main > section.faq { max-width: 760px; margin: 0 auto; padding: var(--gap-y) var
 .faq summary::after { content: "+"; color: rgba(255,255,255,.5); font-weight: 400; }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details p { margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.62); max-width: 62ch; }
+
+/* Section links in the nav (Bloomberg-style anchors) */
+.nav-links { display: none; gap: 4px; position: absolute; left: 50%; transform: translateX(-50%); }
+.nav-links a { font-size: 14px; color: rgba(255,255,255,.6); padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-links a.is-active { color: #fff; }
+@media (min-width: 860px) { .nav-links { display: flex; } }
+html { scroll-padding-top: 90px; }
