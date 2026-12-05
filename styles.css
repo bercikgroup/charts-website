@@ -579,3 +579,18 @@ body.is-scrolled > .scroll-cue { opacity: 0; pointer-events: none; }
 /* Side by side with only a light overlap; blacks are crushed in the hero assets so the devices sit on pure black. */
 .hook-visual .hv-laptop { width: 70%; }
 .hook-visual .hv-phone { height: 100%; }
+
+/* ═══ Hero video as a wide tile instead of full-bleed (2026-12-05) ═══ */
+main > section.hero {
+  width: min(1240px, calc(100% - 2 * var(--edge)));
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  margin: clamp(16px, 2.5vw, 36px) auto 0;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+@supports (corner-shape: squircle) { main > section.hero { corner-shape: squircle; border-radius: 34px; } }
+.hero .play { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+.hero .controls { bottom: 14px; }
+@media (max-width: 520px) { main > section.hero { border-radius: 16px; } }
