@@ -9,6 +9,9 @@
 }
 
 :root {
+  --accent: #2f5cff;
+  --accent-hover: #1f45da;
+  --accent-light: #8fa8ff;
   --ink: #0a0a0b;
   --ink-2: #5b6068;
   --soft: #f3f4f6;
@@ -45,7 +48,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid #5b9bff; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
@@ -92,8 +95,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-lg { height: 48px; padding: 0 26px; font-size: 15px; }
 .btn-ghost { color: #fff; }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
-.btn-solid, .btn-light { background: #fff; color: #000; }
-.btn-solid:hover, .btn-light:hover { background: #e4e4e4; }
+.btn-solid, .btn-light { background: var(--accent); color: #fff; }
+.btn-solid:hover, .btn-light:hover { background: var(--accent-hover); }
 .btn-line { color: #fff; border: 1px solid rgba(255, 255, 255, 0.32); }
 .btn-line:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.5); }
 
@@ -114,7 +117,7 @@ body.film-active.is-idle .nav { opacity: 0; transform: translateY(-8px); pointer
 .hook-sub { margin: 22px 0 0; max-width: 46ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--on-dark-2); }
 .hook-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
 .trust { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 28px 0 0; padding: 0; font-size: 13px; color: rgba(255, 255, 255, 0.55); }
-.trust li::before { content: "\2713"; margin-right: 7px; color: rgba(255, 255, 255, 0.85); }
+.trust li::before { content: "\2713"; margin-right: 7px; color: var(--accent-light); }
 .hook-note { margin: 10px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.42); }
 
 /* Laptop and phone, full-resolution photos on pure black. */
@@ -200,7 +203,7 @@ body.is-scrolled .scroll-cue, body.film-active .scroll-cue { opacity: 0; pointer
 .subnav-in::-webkit-scrollbar { display: none; }
 .subnav a { position: relative; display: flex; align-items: center; height: 100%; font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: color 0.2s; }
 .subnav a:hover, .subnav a.is-active { color: var(--ink); }
-.subnav a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
+.subnav a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
 
 /* ── Light sections ────────────────────────────────────────────────────── */
 .overview, .compare, .platform, .faq { color: var(--ink); background: #fff; padding: var(--gap-y) 0; }
@@ -214,7 +217,7 @@ body.is-scrolled .scroll-cue, body.film-active .scroll-cue { opacity: 0; pointer
 .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(36px, 5vw, 64px); }
 .pillar { background: var(--soft); border-radius: 22px; padding: 28px 26px 32px; }
 @supports (corner-shape: squircle) { .pillar { corner-shape: squircle; border-radius: 34px; } }
-.pillar svg { width: 30px; height: 30px; color: var(--ink); }
+.pillar svg { width: 30px; height: 30px; color: var(--accent); }
 .pillar h3 { margin: 40px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .pillar p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 
@@ -223,6 +226,7 @@ body.is-scrolled .scroll-cue, body.film-active .scroll-cue { opacity: 0; pointer
 .compare .card { background: #fff; border: 1px solid var(--soft-line); border-radius: 22px; padding: 28px 26px; }
 @supports (corner-shape: squircle) { .compare .card { corner-shape: squircle; border-radius: 34px; } }
 .compare .card-us { background: #000; color: #fff; border-color: #000; }
+.compare .card-us .card-price { color: var(--accent-light); }
 .compare .card h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 .compare .card-eg { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
 .compare .card-us .card-eg { color: rgba(255, 255, 255, 0.55); }
@@ -237,7 +241,7 @@ body.is-scrolled .scroll-cue, body.film-active .scroll-cue { opacity: 0; pointer
 .feature + .feature { margin-top: clamp(40px, 6vw, 88px); }
 .feature.flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
 .feature-text p { margin: 18px 0 0; max-width: 40ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--ink-2); }
-.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-size: 15px; font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; transition: gap 0.25s var(--ease); }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-size: 15px; font-weight: 600; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; transition: gap 0.25s var(--ease); }
 .more svg { width: 16px; height: 16px; }
 .more:hover { gap: 12px; }
 
@@ -267,7 +271,7 @@ body.is-scrolled .scroll-cue, body.film-active .scroll-cue { opacity: 0; pointer
 .faq summary { cursor: pointer; list-style: none; padding: 22px 0; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--ink-2); font-weight: 400; }
-.faq details[open] summary::after { content: "\2212"; }
+.faq details[open] summary::after { content: "\2212"; color: var(--accent); }
 .faq details p { margin: 0 0 22px; max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 
 /* ── Access + footer ───────────────────────────────────────────────────── */
