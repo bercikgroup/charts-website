@@ -226,7 +226,7 @@ body.is-scrolled .scroll-cue, body.film-active .scroll-cue { opacity: 0; pointer
 .compare .card { background: #fff; border: 1px solid var(--soft-line); border-radius: 22px; padding: 28px 26px; }
 @supports (corner-shape: squircle) { .compare .card { corner-shape: squircle; border-radius: 34px; } }
 .compare .card-us { background: #000; color: #fff; border-color: #000; }
-.compare .card-us .card-price { color: var(--accent-light); }
+.compare .card-us .card-price { color: #fff; }
 .compare .card h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 .compare .card-eg { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
 .compare .card-us .card-eg { color: rgba(255, 255, 255, 0.55); }
