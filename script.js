@@ -178,11 +178,11 @@
 
 // Nav: highlight the section in view.
 (() => {
-  const links = [...document.querySelectorAll('.nav-links a')];
+  const links = [...document.querySelectorAll('.subnav a')];
   if (!links.length || !('IntersectionObserver' in window)) return;
   const map = new Map(links.map((a) => [document.querySelector(a.getAttribute('href')), a]));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { links.forEach((l) => l.classList.remove('is-active')); map.get(e.target).classList.add('is-active'); }
-  }), { rootMargin: '-45% 0px -50% 0px' });
+  }), { rootMargin: '-35% 0px -60% 0px' });
   map.forEach((_, sec) => sec && io.observe(sec));
 })();
