@@ -1,6 +1,7 @@
 // Hero: muted looping showcase → click play → full film with sound.
 (() => {
   const hero = document.getElementById('hero');
+  if (!hero) return;
   const video = document.getElementById('video');
   const playBtn = document.getElementById('play');
   const toggle = document.getElementById('toggle');
